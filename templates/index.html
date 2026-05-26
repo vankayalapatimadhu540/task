@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tasks Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <h2>Your Tasks</h2>
+
+    <!-- Logout Button -->
+    <div style="text-align:right; margin-bottom:20px;">
+        <a href="/logout">
+            <button type="button">Logout</button>
+        </a>
+    </div>
+
+    <!-- Add Task Form -->
+    <form method="POST" action="/add">
+
+        <input 
+            type="text" 
+            name="task" 
+            placeholder="Enter task..." 
+            required
+        >
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+    <br>
+
+    <!-- Display Tasks -->
+    {% for task in tasks %}
+
+        <div class="task">
+
+            <h3>{{ task }}</h3>
+
+            <a href="/edit/{{ loop.index0 }}">
+                <button type="button">Edit</button>
+            </a>
+
+            <a href="/delete/{{ loop.index0 }}">
+                <button type="button">Delete</button>
+            </a>
+
+        </div>
+
+        <br>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>
